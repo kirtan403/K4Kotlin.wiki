@@ -121,10 +121,10 @@ K4Kotlin's core module includes many extension functions which helps reduce boil
 
 ### Spinner
 
-| Method                                   | Description                              | Example |
-| ---------------------------------------- | ---------------------------------------- | ------- |
-| Spinner.onItemSelected { }               | Callback when spinner item is selected   |         |
-| Spinner.setItems(items, layoutResId) { //item to string function } | Sets ArrayList of objects with an additional string conversion method for objects |         |
+| Method                                   | Description                              | Example                        |
+| ---------------------------------------- | ---------------------------------------- | ------------------------------ |
+| Spinner.onItemSelected { }               | Callback when spinner item is selected   | [Click Here](#spinner-examp)   |
+| Spinner.setItems(items, layoutResId) { //item to string function } | Sets ArrayList of objects with an additional string conversion method for objects | [Click Here](#spinner-example) |
 
 
 
@@ -269,6 +269,28 @@ fun doSomething() {
 ```
 
 [↑ Back to RecyclerView](#recyclerview)
+
+
+
+#### Spinner Example
+
+```kotlin
+fun doSomething() {
+	// Generates the adapter from the ArrayList of Object and
+    // accepts layout file resource and Object to String conversion method.
+
+	spinner.setItems(items) { it.name + " (" + it.code + ")" }  
+  	// last lamda function converts item instance to string for spinner
+
+	// onItemChanged - simpler callback method for OnItemSelectedListener 
+	mBinding.spinner.onItemSelected { _, _, position, _ ->
+		val (name, _) = countries[position.orZero()]
+		toast("You selected : $name")
+	}
+}
+```
+
+[↑ Back to Spinner](#spinner)
 
 
 
