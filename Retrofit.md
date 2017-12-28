@@ -105,3 +105,121 @@ retrofit.getPosts().enqueue(this@MainActivity, RetrofitCallback {
 
 
 **Notes:** There may be multiple callbacks based on the methods you have defined. Like, if you have defined `on2xxSuccess` and `on200Ok` methods, and response code is 200, then both will be called. But the order will be first `on2xxSuccess` and then `on200Ok`. 
+
+
+
+### Retrofit Callbacks with Coroutines  [Experimental]
+
+You can call the retrofit enqueue function in various ways with Coroutines. There are currently 3 functions you can call with coroutines which enables you to write some kind of synchronous API calls without blocking UI thread.
+
+
+
+##### enqueueAwait ( lifecycleOwner [Optional], callback [Optional]):
+
+```kotlin
+async(UI) {
+  	val result = ApiClient.service.getUserDetails().enqueueAwait(
+       			this@RetrofitActivity,
+       			RetrofitCallback {
+                    progressView = mBinding.progressBar
+
+                    onResponseCallback { call, response ->
+                        mBinding.tvInfo.append("Response Received \n")
+                 }
+
+             })
+	Log.d(TAG, "Result is here: " + result)
+}
+```
+
+ ***OR***
+
+```kotlin
+async(UI) {
+	val result = ApiClient.service.getUserDetails().enqueueAwait()
+	Log.d(TAG, "Result is here: " + result)
+}
+```
+
+
+You can optionally pass the lifecycleOwner to scope the Retrofit calls and RetrofitCallback to handle or check for any response type or error validation.
+
+This typically make the Retrofit call and wait for the response. After response is received, it returns the response body (In `result ` , in above example).
+
+
+
+##### enqueueDeferred ( lifecycleOwner [Optional], callback [Optional]):
+
+```kotlin
+async(UI) {
+  	val result = ApiClient.service.getUserDetails().enqueueDeferred(
+       			this@RetrofitActivity,
+       			RetrofitCallback {
+                    progressView = mBinding.progressBar
+
+                    onResponseCallback { call, response ->
+                        mBinding.tvInfo.append("Response Received \n")
+                 }
+
+             })
+     // do some other things you want to do before waiting for the result to come
+	Log.d(TAG, "Result is here: " + result.await())
+}
+```
+
+ ***OR***
+
+```kotlin
+async(UI) {
+	val result = ApiClient.service.getUserDetails().enqueueDeferred()
+	// do some other things you want to do before waiting for the result to come
+	Log.d(TAG, "Result is here: " + result.await())
+}
+```
+
+
+
+You can optionally pass the lifecycleOwner to scope the Retrofit calls and RetrofitCallback to handle or check for any response type or error validation.
+
+This typically make the Retrofit call and return its deferred type immediately. You can do whatever the task you want to perform and then call `await()` on it whenever you want the result. It will return the value as soon as the value will be available and continue execution from that point. 
+
+
+
+##### enqueueDeferredResponse ( lifecycleOwner [Optional], callback [Optional]):
+
+```kotlin
+async(UI) {
+  	val result = ApiClient.service.getUserDetails().enqueueDeferredResponse(
+       			this@RetrofitActivity,
+       			RetrofitCallback {
+                    progressView = mBinding.progressBar
+
+                    onResponseCallback { call, response ->
+                        mBinding.tvInfo.append("Response Received \n")
+                 }
+
+             })
+     // do some other things you want to do before waiting for the result to come
+	Log.d(TAG, "Result is here: " + result.await().body())
+}
+```
+
+ ***OR***
+
+```kotlin
+async(UI) {
+	val result = ApiClient.service.getUserDetails().enqueueDeferredResponse()
+	// do some other things you want to do before waiting for the result to come
+	Log.d(TAG, "Result is here: " + result.await().body())
+}
+```
+
+
+
+You can optionally pass the lifecycleOwner to scope the Retrofit calls and RetrofitCallback to handle or check for any response type or error validation.
+
+This is same as `enqueueDeferred()`, but the only difference is, it returns the response instance and the body of the response. 
+
+
+
+>  Note: You can find more examples in the sample app from the repository
