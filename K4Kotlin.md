@@ -123,7 +123,7 @@ K4Kotlin's core module includes many extension functions which helps reduce boil
 
 | Method                                   | Description                              | Example                        |
 | ---------------------------------------- | ---------------------------------------- | ------------------------------ |
-| Spinner.onItemSelected { }               | Callback when spinner item is selected   | [Click Here](#spinner-examp)   |
+| Spinner.onItemSelected { }               | Callback when spinner item is selected   | [Click Here](#spinner-example) |
 | Spinner.setItems(items, layoutResId) { //item to string function } | Sets ArrayList of objects with an additional string conversion method for objects | [Click Here](#spinner-example) |
 
 
@@ -134,6 +134,19 @@ K4Kotlin's core module includes many extension functions which helps reduce boil
 | ------------------ | ---------------------------------------- | ----------------------- |
 | String.isEmail()   | Checks if a string is a valid email      | `if(myStr.isEmail())`   |
 | String.isNumeric() | Checks if String is Number. Checks against regex `^[0-9]+$` | `if(myStr.isNumeric())` |
+
+
+
+### Toast
+
+| Method                                | Description                              | Example                   |
+| ------------------------------------- | ---------------------------------------- | ------------------------- |
+| [Context/Fragment].toast(msg)         | Shows a toast message with current context | `toast("Hello World!")`   |
+| [Context/Fragment].shortToast(msg)    | Shows a toast message with current context for short duration | `shortToast("Hello")`     |
+| [Context/Fragment].longToast(msg)     | Shows a toast message with current context for long duration | `longToast("Hello")`      |
+| [Context/Fragment].toastNow(msg)      | Cancels all current queued toast and show the toast now | `toastNow("Hello World")` |
+| [Context/Fragment].shortToastNow(msg) | Cancels all current queued toast and show the toast now for short duration | `shortToastNow("Hello")`  |
+| [Context/Fragment].longToastNow(msg)  | Cancels all current queued toast and show the toast now for long duration | `longToastNow("Hello")`   |
 
 
 
