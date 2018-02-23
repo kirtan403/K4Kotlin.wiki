@@ -47,6 +47,18 @@ There are many callback types available. Make sure you learn to understand them 
   * Called after `onResponseCallback` when there is a `onResponse` callback from Retrofit.
   * The one method from these 4 will be called based on the response code. For example, `on2xxSuccess` will be called when response code is in between 200-299 including both the numbers. Same will be for others.
 
+* `onUnsuccessfulResponse`
+
+  * This will be called if *response is received* **and** *it is not successful* (Not between `200..299`).
+
+* `onUnsuccessfulResponseOrFailure` 
+
+  * This will be called if *response is unsuccessful* **or** `onFailure` is called from Retrofit. 
+  * To understand simply, this will be called if response code is not between `200..299`.
+
+* `onUnsuccessfulResponseOrFailureNotCancelled`
+  * This will be called if (*response is unsuccessful*) **or** (`onFailure` is called from Retrofit **and** is not a cancelled call)
+
 * Callbacks for specific response code for all HTTP reponse codes
 
   * This will be called after any group response callbacks like `on2xxSuccess`
