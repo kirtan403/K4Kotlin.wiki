@@ -8,18 +8,20 @@ K4Kotlin's core module includes many extension functions which helps reduce boil
 
 ### Collections
 
-| Method                      | Description                              | Example                            |
-| --------------------------- | ---------------------------------------- | ---------------------------------- |
+| Method                      | Description                                                  | Example                            |
+| --------------------------- | ------------------------------------------------------------ | ---------------------------------- |
 | addIfNew(element)           | Adds an element to the list if it does not currently present in the list | [Click Here](#collections-example) |
 | doIfContained(element) {  } | Performs some action on element if element is present in the list | [Click Here](#collections-example) |
+| toggle(element)             | Element will be added to list if not present (returns true) and will be removed if already present in the list (returns false). | [Click Here](#collections-example) |
 
 
 
 ### Color
 
-| Method                           | Description                              | Example                       |
-| -------------------------------- | ---------------------------------------- | ----------------------------- |
-| Context.getColorCompat(colorRes) | Get color from ContextCompat.getColor(context,color) | `getColorCompat(R.color.red)` |
+| Method                                    | Description                                                  | Example                                |
+| ----------------------------------------- | ------------------------------------------------------------ | -------------------------------------- |
+| Context.getColorCompat(colorRes)          | Get color from ContextCompat.getColor(context,color)         | `getColorCompat(R.color.red)`          |
+| Context.getColorStateListCompat(colorRes) | Get color state list from ContextCompat.getColorStateList(context,color) | `getColorStateListCompat(R.color.red)` |
 
 
 
@@ -193,6 +195,9 @@ fun doSomething() {
 
     // Below will add "e" as it is not present in the list
     myList.addIfNew("e")
+    
+    // "e" will be added if not already present in the list else it will be deleted
+    myList.toggle("e")
 
     // performs some operation if item is there
     myList.doIfContained("d") { 
